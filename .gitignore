@@ -1,0 +1,46 @@
+﻿# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+
+# Node.js
+node_modules/
+
+# Logs and temporary files
+logs/
+*.log
+*.tmp
+*.bak
+
+# Environment and credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.ppk
+*.p12
+*.pfx
+id_rsa*
+id_ed25519*
+
+# MediaMTX secrets and local configuration
+mediamtx/auto.key
+mediamtx/auto.crt
+mediamtx/mediamtx.yml
+
+# Old or excluded project folders
+/robot_server_manager2/
+/Phan mem tai ve/
+
+# Root-level backup ZIP files
+/*.zip
+
+# Frontend backups
+robot_web_dashboard_frontend/backup_index.html
+robot_web_dashboard_frontend/css/bkup.css
+
+# Archived files not required in the repository
+/Wifi-driver/
+robot_web_dashboard_backend/discovery.zip

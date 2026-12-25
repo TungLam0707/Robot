@@ -1,0 +1,50 @@
+{
+    "robot-pi2": {
+        "device_id": "robot-pi2",
+        "device_type": "robot",
+        "ip_address": "192.168.0.103",
+        "network_mode": "LOCAL_LAN_RJ45",
+        "services": {
+            "ssh": 22
+        },
+        "interfaces": {
+            "eth0": {
+                "ip_address": "192.168.0.102",
+                "network_mode": "LOCAL_LAN_RJ45",
+                "last_seen": 1798184026.906791,
+                "status": "ONLINE"
+            },
+            "wlan0": {
+                "ip_address": "192.168.0.103",
+                "network_mode": "LOCAL_LAN_RJ45",
+                "last_seen": 1798184026.9107957,
+                "status": "ONLINE"
+            }
+        },
+        "last_seen": 1798184026.9107957,
+        "status": "ONLINE"
+    },
+    "test-device": {
+        "device_id": "test-device",
+        "device_type": "robot",
+        "ip_address": "192.168.1.119",
+        "network_mode": "LOCAL_LAN_WIFI",
+        "services": {},
+        "interfaces": {
+            "eth0": {
+                "ip_address": "192.168.1.118",
+                "network_mode": "LOCAL_LAN_RJ45",
+                "last_seen": 1797697955.6972837,
+                "status": "OFFLINE"
+            },
+            "wlan0": {
+                "ip_address": "192.168.1.119",
+                "network_mode": "LOCAL_LAN_WIFI",
+                "last_seen": 1797697955.6992784,
+                "status": "OFFLINE"
+            }
+        },
+        "last_seen": 1797697955.6992784,
+        "status": "OFFLINE"
+    }
+}

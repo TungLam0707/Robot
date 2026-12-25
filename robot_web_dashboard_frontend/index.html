@@ -1,0 +1,379 @@
+<!doctype html>   <!-- Khai báo tài liệu theo chuẩn HTML5 -->
+<html lang="vi">  <!-- khai báo nguồn tiếng việt -->
+
+<!-- phần head: đây là các cài đặt ẩn  -->
+<head>
+  <meta charset="utf-8">
+  <!-- Dùng bảng mã UTF-8 -->
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- tự động điều chỉnh theo  màn hình thiết bị; width=device-width: chiều rộng màn hình,
+       initial-scale=1: mức thu phóng ban đầu là 100%. -->
+  <meta name="theme-color" content="#0b1018">  <!-- Màu nền mặc định xanh đen. -->
+  <title>Robot</title>  <!-- Tiêu đề hiển thị trên tab trình duyệt và trong dấu trang. -->
+  <link rel="stylesheet" href="css/style.css">  <!-- file style.css với vị trí tương đối tính từ vị trí của index.html. -->
+</head>
+
+<!-- Phần body là toàn bộ nội dung trang -->
+<body>
+  
+  <div class="app-shell">
+  <!-- Khung bao ngoài của ứng dụng.
+  class="app-shell" là móc định danh để CSS tạo bố cục tổng thể. -->
+
+    <header class="topbar">
+    <!-- Thanh đầu trang trên cùng giúp nhận diện hệ thống, trạng thái, đồng hồ và nút toàn màn hình. -->
+
+      <div class="brand-left">
+        <!-- Logo có thể click để chuyển đến trang được chỉ định -->
+        <a
+            class="header-logo-link"
+            href="https://google.com.vn"
+            title="Truy cập trang chủ"
+        >
+            <!-- Hình ảnh hiển thị cho nút bấm -->
+            <img
+                class="header-logo"
+                src="assets/images/robot-logo.png"
+                alt="Robot Logo"
+            >
+        </a>
+
+        <span class="brand-copy">
+          <strong>  Khoa Điện - Điện Tử  </strong>
+          <small>  ROBOT trinh sát Mini  </small>
+        </span>
+      </div>
+
+      <div class="topbar-actions">
+      <!-- Nhóm thông tin bên  thanh đầu trang. -->
+
+        <div class="clock-block">
+          <span id="clock">--:--:--</span>
+          <small id="date">---</small>
+        </div>
+
+        <button
+          class="sync-time-button"
+          id="syncTimeBtn"
+          type="button"
+          title="Đồng bộ thời gian Raspberry Pi"
+          >
+          <span class="sync-time-icon">↻</span>
+          <span id="syncTimeText">Đồng bộ thời gian</span>
+        </button>
+
+            <!-- Nút chuyển đổi chế độ giao diện -->
+        <button id="themeToggle" class="theme-toggle">
+          Chuyển giao diện sáng
+        </button>
+
+        <button class="icon-button" id="fullscreenBtn" title="Toàn màn hình" aria-label="Toàn màn hình">
+          <!-- Nút bật/tắt chế độ toàn màn hình. id="fullscreenBtn" là điểm móc để app.js gắn sự kiện.
+             title và aria-label mô tả chức năng nút. -->
+
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H5a2 2 0 0 0-2 2v3m13-5h3a2 2 0 0 1 2 2v3M3 16v3a2 2 0 0 0 2 2h3m13-5v3a2 2 0 0 1-2 2h-3"/></svg>
+          <!-- Vẽ biểu tượng bốn góc cạnh vuông bằng SVG. viewBox định nghĩa hệ tọa độ 24x24.
+               aria-hidden="true" báo rằng hình chỉ mang tính trang trí. -->
+        </button>
+
+        <div class="avatar">TL</div>
+        <!-- Hình đại diện với chữ cái viết tắt. Sau sẽ là ảnh đại diện của thiết bị đăng nhập -->
+      </div>
+    </header>
+
+
+    <main class="dashboard">
+    <!-- Vùng nội dung chính của dashboard. CSS hiện đang bố trí vùng này thành các cột trái, giữa, phải. -->
+
+      <aside class="left-column">
+      <!-- Cột trái -->
+
+        <section class="panel unit-panel">
+        <!-- Một panel thông tin robot. section chia nội dung thành một khu vực có ý nghĩa. -->
+
+          <div class="panel-heading">
+            <span>THIẾT BỊ</span>
+            <span class="tiny-label">ROVER v1.0</span>
+          </div>
+          <!-- Tiêu đề panel và nhãn mã đơn vị. Các class điều khiển cách trình bày bằng CSS. -->
+
+          <div class="vehicle-visual">
+          <!-- Khu vực hình minh họa robot (đang ở dạng biểu tượng)-->
+
+            <div class="vehicle-ring">
+              <div class="vehicle-core">
+                <span class="vehicle-glyph">✣
+
+                </span>
+              </div>
+            </div>
+            <!-- Các lớp div lồng nhau tạo vòng tròn, lõi và ký hiệu ở giữa; chi tiết trong CSS -->
+          
+          </div>
+
+          <div class="unit-title">
+            <strong>ROVER-v1.0</strong>
+            <!-- <span class="state-text" id="piIpAddress">--</span> -->
+            <span class="status-pill status-idle" id="piStatusPill">
+              <i> </i> Chờ hồi đáp  
+            </span>
+          </div>
+          <!-- Tên robot và nhãn trạng thái chờ. -->
+
+          <!-- Trạng thái kết nối backend tạm thời ghi cố định là OFFLINE; sau là kết quả kiểm tra mạng. -->
+        </section>
+
+        <section class="panel system-panel">
+        <!-- Panel liệt kê các thành phần phần mềm/phần cứng và trạng thái minh họa của chúng. -->
+
+          <div class="panel-heading">
+            <span>TRẠNG THÁI HỆ THỐNG</span>
+            <span class="demo-tag" id="monitorModeTag">Đang chờ</span>
+          </div>  
+          
+
+          <div class="system-row">
+            <span class="system-icon">⚙️</span>
+            <span class="system-name">BACKEND</span>
+            <span class="state-text pending" id="backendConnectionStatus">OFFLINE</span>
+          </div>
+
+          <div class="system-row">
+            <span class="system-icon">⌁</span>
+            <span class="system-name">FastAPI</span>
+            <span class="state-text pending" id="backendSystemState">OFFLINE</span>
+            <!-- Tình trạng API. Tạm thời đang hiển thị mặc định FastAPI -->
+          </div>
+
+          <div class="system-row">
+            <span class="system-icon">⌘</span>
+            <span class="system-name">WebSocket</span>
+            <span class="state-text pending">OFFLINE</span>
+            <!-- WebSocket đang được đánh dấu mặc định là OFFLINE -->
+          
+          </div>
+
+          <!-- Địa chỉ IP Raspberry Pi -->
+          <div class="system-row">
+            <span class="system-icon">🌐</span>
+            <span class="system-name">IP robot</span>
+            <span class="state-text" id="piIpAddress">--</span>
+          </div>
+
+          <!-- Độ trễ kết nối Backend -->
+          <div class="system-row">
+            <span class="system-icon">⌛</span>
+            <span class="system-name">Trễ tín hiệu</span>
+            <span class="state-text" id="backendLatency">-- ms</span>
+          </div>
+
+          <!-- Thời gian hoạt động Raspberry Pi -->
+          <div class="system-row">
+            <span class="system-icon">⏲️</span>
+            <span class="system-name">Thời gian hoạt động</span>
+            <span class="state-text" id="piUptime">--</span>
+          </div>
+
+          <!-- Tốc độ truyền dữ liệu mạng -->
+          <div class="system-row">
+            <span class="system-icon">⇅</span>
+            <span class="system-name">dữ liệu ↓ / ↑</span>
+            <span class="state-text" id="networkSpeed">-- / --</span>
+          </div>
+        </section>
+      </aside>
+
+      <section class="center-column">
+      <!-- Cột trung tâm: ưu tiên hiển thị camera và các thông tin vận hành. -->
+
+        <section class="panel camera-panel">
+        <!-- Panel camera trực tiếp. -->
+
+          <div class="camera-header">
+          <!-- Phần đầu panel camera, gồm tên camera và thông tin codec/giao thức. -->
+            <div>
+              <div class="eyebrow">VIDEO
+                <span class="live-dot"></span>
+              </div>
+              <h1>CAMERA TRƯỚC<span class="camera-subtitle">/ CAM-01</span></h1>
+            </div>
+          </div>
+
+          <div class="video-frame">
+          <!-- Khung chứa trình phát video và các lớp thông tin phủ trên video. -->
+           
+            <iframe
+              id="cameraFrame"
+              src="about:blank"
+              title="Robot front camera via MediaMTX WebRTC"
+              allow="autoplay; fullscreen; picture-in-picture"
+              referrerpolicy="no-referrer">
+            </iframe>
+
+            <div class="video-overlay top-left">
+              <span>CAM 01</span>
+              <span>1280 × 720</span>
+            </div>
+            <!-- Nhãn phủ góc trên trái video. Độ phân giải có dấu * vì là nhãn mẫu, không đọc từ luồng. -->
+
+            <div class="video-overlay top-right">
+              <span class="crosshair">＋</span>
+            </div>
+            <!-- Dấu cộng trang trí ở góc trên phải, giống tâm ngắm. -->
+
+            <div class="video-overlay bottom-left">
+              <span>STREAM SOURCE: MEDIAMTX</span>
+            </div>
+            <!-- Nhãn nguồn video phủ ở góc dưới trái. -->
+
+            <div class="video-overlay bottom-right">
+              <span id="videoClock">--:--:--</span>
+            </div>
+            <!-- Vị trí hiển thị đồng hồ trên video; JavaScript có thể cập nhật qua id videoClock. -->
+          </div>
+
+          <div class="camera-footer">
+          <!-- Thanh thông tin bên dưới khung video. -->
+
+                <!-- Mức sử dụng CPU -->
+                <div class="camera-stat">
+                  <span class="telemetry-icon">⌁</span>
+                  <strong>Tải CPU: </strong>
+                  <strong id="cpuUsageValue">--<em>%</em></strong>
+                </div>
+
+                <!-- Nhiệt độ CPU -->
+                <div class="camera-stat">
+                  <span class="telemetry-icon">♨</span>
+                  <strong>Nhiệt độ CPU: </strong>
+                  <strong id="cpuTempValue">--<em>°C</em></strong>
+                </div>
+
+                <!-- Mức sử dụng RAM -->
+                <div class="camera-stat">
+                  <span class="telemetry-icon">▤</span>
+                  <strong>RAM: </strong>
+                  <strong id="ramUsageValue">--<em>%</em></strong>
+                </div>
+
+                <!-- Mức sử dụng bộ nhớ lưu trữ -->
+                <div class="camera-stat">
+                  <span class="telemetry-icon">▣</span>
+                  <strong>Lưu trữ: </strong>
+                  <strong id="diskUsageValue">--<em>%</em></strong>
+                </div>
+
+            <button class="camera-action" id="reloadVideo" title="Tải lại video">↻ 
+              <span>Tải lại video</span>
+            </button>
+            <!-- Nút tải lại video. id reloadVideo cho phép JavaScript gắn sự kiện tải lại iframe. -->
+          </div>
+
+          </section>
+            <section class="bottom-grid">
+            <!-- Lưới các panel nằm dưới camera; CSS quyết định số cột và cách co giãn. -->
+            </section>
+          </section>
+
+      <aside class="right-column">
+        <!-- Cột phải: bảng điều khiển chuyển động và các thao tác nhanh. -->
+
+        <section class="panel control-panel">
+          <!-- Panel điều khiển chuyển động. Các nút hiện chỉ là giao diện demo. -->
+
+          <div class="panel-heading">
+            <span>ĐIỀU KHIỂN</span>
+            <span class="manual-tag">bằng tay</span>
+          </div>
+          <!-- Tiêu đề và nhãn chế độ điều khiển bằng tay. -->
+
+          <div class="joystick-area">
+            <!-- Khu vực chứa joystick mô phỏng và dòng hướng dẫn. -->
+
+            <div class="joystick" id="joystick" role="application" aria-label="Joystick mô phỏng, kéo để chọn hướng">
+              <!-- Vùng joystick. id joystick để JavaScript bắt thao tác kéo/di chuyển.
+                   role và aria-label mô tả chức năng tương tác với công nghệ hỗ trợ. -->
+
+              <span class="joy-cross horizontal"></span>
+              <span class="joy-cross vertical"></span>
+              <!-- Hai vạch ngang và dọc tạo trục định hướng. -->
+              <span class="joy-direction north">▲</span>
+              <span class="joy-direction east">▶</span>
+              <span class="joy-direction south">▼</span>
+              <span class="joy-direction west">◀</span>
+              <!-- Bốn ký hiệu chỉ hướng tiến, phải, lùi và trái. -->
+
+              <div class="joy-knob" id="joyKnob"><span></span></div>
+              <!-- Núm joystick có thể được JavaScript di chuyển trong vùng điều khiển. -->
+            </div>
+
+            <div class="joystick-caption">kéo để di chuyển 
+              <span>·</span> WASD / mũi tên
+            </div>
+            <!-- Hướng dẫn kéo joystick hoặc dùng WASD/phím mũi tên; khả năng hoạt động phụ thuộc app.js. -->
+          </div>
+
+          <div class="direction-grid">
+            <!-- Nhóm nút điều khiển hướng dạng lưới. -->
+            <button class="direction-btn" data-command="forward" aria-label="Tiến">▲</button>
+            <!-- Nút tiến. data-command là thuộc tính dữ liệu để JavaScript đọc lệnh "forward". -->
+            <button class="direction-btn" data-command="left" aria-label="Trái">◀</button>
+            <!-- Nút rẽ/trượt trái; JavaScript nhận giá trị "left". -->
+            <button class="direction-btn stop-btn" data-command="stop" aria-label="Dừng">■</button>
+            <!-- Nút dừng; class stop-btn cho CSS tạo kiểu nổi bật; lệnh có giá trị "stop". -->
+            <button class="direction-btn" data-command="right" aria-label="Phải">▶</button>
+            <!-- Nút phải; JavaScript nhận giá trị "right". -->
+            <button class="direction-btn" data-command="reverse" aria-label="Lùi">▼</button>
+            <!-- Nút lùi; JavaScript nhận giá trị "reverse". -->
+          </div>
+        </section>
+
+        <section class="panel battery-panel">
+          <!-- Panel hiển thị dung lượng pin và thông tin nguồn. -->
+
+          <div class="panel-heading">
+            <span>Nguồn điện</span>
+            <span class="demo-tag">SAMPLE</span>
+          </div>
+          <!-- Nhãn SAMPLE cho biết các giá trị bên dưới là ví dụ. -->
+
+          <div class="battery-main">
+            <span class="battery-symbol"><i></i></span>
+            <strong>82<span>%</span></strong>
+            <small>Mức độ pin</small>
+          </div>
+           <!-- Biểu tượng pin, mức pin 82% và nhãn. Con số 82 hiện viết cố định, chưa lấy từ cảm biến. -->
+
+          <div class="meter">
+            <span style="width:82%"></span>
+          </div>
+          <!-- Thanh mức pin. width:82% đặt trực tiếp độ dài thanh bằng 82% chiều rộng vùng chứa.
+               Sau này có thể cập nhật giá trị này bằng JavaScript. -->
+
+          <div class="battery-details">
+            <span>Điện áp</span>
+            <b>11.8 V</b>
+          </div>
+          <!-- Điện áp pin mẫu là 11,8 V; chưa phải số đo thực. -->
+
+          <div class="battery-details">
+            <span>Hoạt động ước tính</span>
+            <b>--</b>
+          </div>
+          <!-- Thời gian hoạt động ước tính; -- biểu thị chưa có dữ liệu. -->
+        </section>
+      </aside>
+    </main>
+
+    <footer class="footer">
+      <!-- Cuối trang -->
+      <span>Hệ thống điều khiển Robot <b>v0.1.0</b></span>
+      <span>Bản quyền thuộc về Khoa Điện - Điện tử <i></i> Năm 2027</span>
+      <span>Chịu trách nhiệm chính <b> Phạm Tùng Lâm</b></span>
+    </footer>
+  </div>
+
+  <script src="js/app.js"></script>
+  <!-- Nạp JavaScript để triển khai các chức năng. Đường dẫn tương đối từ index.html. -->
+</body>
+</html>

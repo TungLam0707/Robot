@@ -1,0 +1,10 @@
+{
+    "robot_root": "D:\\robot",
+    "server_id": "robot-server-primary",
+    "video_rtsp_url": "rtsp://127.0.0.1:8554/camera",
+    "ssh_user": "robot",
+    "ssh_key": "~/.ssh/robot_backend_ed25519",
+    "robot_camera_service": "robot-camera.service",
+    "robots_file": "data/robots.json",
+    "refresh_interval_ms": 3000
+}

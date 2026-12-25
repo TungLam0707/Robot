@@ -1,0 +1,2 @@
+# Robot Server Manager dung Tkinter co san trong Python 3.12.
+# Khong can cai them thu vien Python cho giao dien.
